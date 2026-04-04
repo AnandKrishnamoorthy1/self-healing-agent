@@ -1,0 +1,14 @@
+.env
+.env.local
+.venv/
+env/
+venv/
+*.log
+
+# Local SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# VS Code settings
+.vscode/
