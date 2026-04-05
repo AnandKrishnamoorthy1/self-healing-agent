@@ -1,12 +1,15 @@
 Self-Healing SQL Explorer
+
 An agentic system built with the Google Agent Development Kit (ADK) that autonomously generates, executes, and self-corrects SQL queries.
 
 🚀 The "Why"
+
 Traditional Text-to-SQL tools fail when faced with schema complexity or syntax nuances. This project was built as an architecture spike to solve two core production challenges:
 
 Reliability through Self-Healing: Instead of returning an error, the agent uses a feedback loop (Generate → Execute → Catch Traceback → Refine) to iterate until a query succeeds.
 
 🏗️ Architecture
+
 Natural Language Input: User describes the data they need.
 
 Plan & Action: The ADK agent generates a SQL plan and attempts execution.
