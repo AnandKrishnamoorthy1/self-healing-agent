@@ -18,6 +18,7 @@ from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 from openinference.instrumentation.google_adk import GoogleADKInstrumentor
 
+
 # 1. Setup Resource (Identifies your service in Jaeger)
 resource = Resource.create({"service.name": "self-healing-sql-agent"})
 
@@ -37,10 +38,10 @@ GoogleADKInstrumentor().instrument()
 
 print("Tracing initialized. View at http://localhost:16686")
 
+
 # 1. Environment Setup
 load_dotenv()
 os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY", "")
-
 
 
 
@@ -83,7 +84,7 @@ async def chat_loop():
     
     # Identifiers
     USER_ID = "local_user"
-    SESSION_ID = "inventory_chat_4"
+    SESSION_ID = "inventory_chat_7"
 
     # --- SESSION SHIELD ---
     # We must ensure the session exists in the DB before running.

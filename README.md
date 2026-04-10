@@ -1,8 +1,8 @@
-📖 **Self-Healing SQL Explorer**
+# 📖 Self-Healing SQL Explorer
 
 An agentic system built with the Google Agent Development Kit (ADK) that autonomously generates, executes, and self-corrects SQL queries.
 
-🚀 **The "Why"**
+# 🚀 The "Why"
 
 Traditional Text-to-SQL tools fail when faced with schema complexity or syntax nuances. This project was built as an architecture spike to solve two core production challenges:
 
@@ -10,7 +10,7 @@ Traditional Text-to-SQL tools fail when faced with schema complexity or syntax n
 
 * **Traceability:** Full visibility into the thought process behind every query adjustment.
 
-🏗️ **Architecture**
+# 🏗️ Architecture
 
 1.  **Natural Language Input:** User describes the data they need.
 
@@ -22,22 +22,38 @@ Traditional Text-to-SQL tools fail when faced with schema complexity or syntax n
 
 5.  **Telemetry Export:** Every step of the reasoning chain is exported via OTel for performance monitoring.
 
-🚦 **Getting Started**
+# 🚦 Getting Started
 
-1. Clone & Install:
+1. **Clone & Install:**
    https://github.com/AnandKrishnamoorthy1/self-healing-agent
 
-2. Environment Setup:
+2. **Environment Setup:**
    Configure your .env with your LLM API keys and database credentials.
-   # Create and activate virtual environment
+   **Create and activate virtual environment**
    python -m venv .venv
-   # On Windows:
+   **On Windows:** 
    .venv\Scripts\activate
-   # On macOS/Linux:
+   **On macOS/Linux:**
    source .venv/bin/activate
 
-3. Install Dependencies
+3. **Install Dependencies**
    pip install -r requirements.txt
-   
-4. Run:
+
+4. **Run:**
    python agent.py
+
+## 🧪 Testing the Agent
+
+To verify the "Glass Box" orchestration and self-healing logic, you can run the following test cases. These are designed to stress-test how the agent handles SQL generation, state management, and schema ambiguity.
+
+### Test Suite Overview
+
+| Test Type | Query to Run | Intent |
+| :--- | :--- | :--- |
+| **Simple Data** | "List all items in the Electronics category." | Basic SQL generation. |
+| **Calculation** | "What is the total value of our entire inventory (price * stock)?" | Verifies mathematical operators in SQL. |
+| **Ambiguity** | "Show me everything in the 'Home' group." | Tests if the agent maps 'group' to the `category` column. |
+| **Complexity** | "Which category has the highest average price per item?" | Tests `GROUP BY` and `AVG` aggregation. |
+| **Persistence** | Ask: "What's the cheapest item?" then: "How many of those are left?" | Tests state retention via `DatabaseSessionService`. |
+
+---
