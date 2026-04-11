@@ -43,12 +43,19 @@ print("Tracing initialized. View at http://localhost:16686")
 load_dotenv()
 os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY", "")
 
-
+# Configuration from environment
+CONFIG = {
+    "DB_URL": os.getenv("AGENT_DB_URL", "sqlite+aiosqlite:///./agent_sessions.db"),
+    "DB_FILE": os.getenv("INVENTORY_DB", "inventory.db"),
+    "MODEL": os.getenv("AGENT_MODEL", "gemini-flash-latest"),
+    "MAX_RETRIES": int(os.getenv("MAX_RETRIES", "3")),
+    "JAEGER_ENDPOINT": os.getenv("JAEGER_ENDPOINT", "http://localhost:4317"),
+}
 
 # 2. THE TOOL
 def query_database(sql_query: str):
     try:
-        conn = sqlite3.connect("inventory.db")
+        conn = sqlite3.connect(CONFIG["DB_FILE"])
         cursor = conn.cursor()
         cursor.execute(sql_query)
         result = cursor.fetchall()
@@ -59,13 +66,13 @@ def query_database(sql_query: str):
         return f"SQL Error: {str(e)}"
 
 # 3. THE INFRASTRUCTURE
-session_service = DatabaseSessionService(db_url="sqlite+aiosqlite:///./agent_sessions.db")
-retry_plugin = ReflectAndRetryToolPlugin(max_retries=3)
+session_service = DatabaseSessionService(db_url=CONFIG["DB_URL"])
+retry_plugin = ReflectAndRetryToolPlugin(max_retries=CONFIG["MAX_RETRIES"])
 
 # 4. THE AGENT
 root_agent = LlmAgent(
     name="sql_explorer",
-    model="gemini-flash-latest", 
+    model=CONFIG["MODEL"],
     instruction="Data analyst for 'inventory' table. Fix SQL errors via reflection.",
     tools=[query_database]
 )
@@ -81,10 +88,11 @@ runner = Runner(
 async def chat_loop():
     print("\n🤖 Agentic SQL Explorer Online!")
     print("-----------------------------------")
+    print("Commands: type 'help' for info, 'exit' to quit\n")
     
     # Identifiers
     USER_ID = "local_user"
-    SESSION_ID = "inventory_chat_7"
+    SESSION_ID = "inventory_chat_8"
 
     # --- SESSION SHIELD ---
     # We must ensure the session exists in the DB before running.
@@ -99,9 +107,19 @@ async def chat_loop():
         )
 
     while True:
-        user_input = input("User: ")
+        user_input = input("User: ").strip()
+        
         if user_input.lower() in ['exit', 'quit']:
+            print("Flushing traces...")
+            trace.get_tracer_provider().force_flush()
             break
+        
+        if user_input.lower() in ['help', '?']:
+            print("\n📖 Help:")
+            print("  • Ask SQL questions about the 'inventory' table")
+            print("  • The agent will auto-fix SQL errors")
+            print("  • Type 'exit' to quit\n")
+            continue
             
         try:
             # Packaging the message into the 2026 'Content' format
