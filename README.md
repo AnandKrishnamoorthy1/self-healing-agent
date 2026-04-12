@@ -22,6 +22,22 @@ Traditional Text-to-SQL tools fail when faced with schema complexity or syntax n
 
 5.  **Telemetry Export:** Every step of the reasoning chain is exported via OTel for performance monitoring.
 
+**Agentic Workflow Diagram**
+
+**Core Components**
+
+1. **Execution Layer:** The environment where the primary task (e.g., SQL generation or data processing) is initially attempted.
+
+2. **Context Assembler:** Gathers critical debugging information, including the specific line of failure, local variable states, and system dependencies, to provide the LLM with a high-fidelity prompt.
+
+3. **LLM Reasoner:** A specialized agentic prompt that analyzes the error context to generate a corrective code block.
+
+4. **Validation Layer:** A critical safety gate that performs static analysis (linting) and runs regression tests to ensure the "fix" doesn't introduce new vulnerabilities or bugs.
+
+5. **Patch Application:** Once verified, the code is dynamically updated, and the execution layer is re-invoked to complete the original task.
+
+
+
 # 🚦 Getting Started
 
 1. **Clone & Install:**

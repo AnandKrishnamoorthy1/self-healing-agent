@@ -92,7 +92,7 @@ async def chat_loop():
     
     # Identifiers
     USER_ID = "local_user"
-    SESSION_ID = "inventory_chat_8"
+    SESSION_ID = "inventory_chat_9"
 
     # --- SESSION SHIELD ---
     # We must ensure the session exists in the DB before running.
